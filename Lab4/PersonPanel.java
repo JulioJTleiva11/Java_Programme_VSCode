@@ -27,7 +27,8 @@ public class PersonPanel extends JPanel{
             g.drawString(personToShow.getAddress() + " " + 
                             personToShow.getTitle() + " " + 
                             personToShow.getGivenName() + " " + 
-                            personToShow.getSurname(), 
+                            personToShow.getSurname() + " " + 
+                            personToShow.getBirthday(), 
                             getWidth()/4, 
                             getHeight()/2);
         }
