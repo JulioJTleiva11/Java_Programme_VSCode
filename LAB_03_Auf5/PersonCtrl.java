@@ -32,7 +32,7 @@ public class PersonCtrl extends JFrame implements ActionListener{
     private static final String[] monate = {"Januar", "Februar", "März", "April", "Mai", "Juni", 
                                "Juli", "August", "September", "Oktober", "November", "Dezember"
     };
-    private DefaultComboBoxModel<String> modelMonat;
+    //private DefaultComboBoxModel<String> modelMonat; //bei String[] doppeltgemoppelt
     private JComboBox<Integer> jahr;
     private DefaultComboBoxModel<Integer> modelJahr;
     
@@ -106,8 +106,8 @@ public class PersonCtrl extends JFrame implements ActionListener{
         tag.setPreferredSize(new Dimension(90, 50));// Modifizieren der Grösse vom Button
         tag.setSelectedIndex(7); //Selektiere welcher Index erscheint im JComboBox
 
-        modelMonat = new DefaultComboBoxModel<>(monate);//Model für Monate
-        monat = new JComboBox<>(modelMonat);
+        //modelMonat = new DefaultComboBoxModel<>(monate);//Model für Monate // hier doppeltgemoppelt
+        monat = new JComboBox<>(monate);
         monat.setPreferredSize(new Dimension(90, 50));// Modifizieren der Grösse vom Button
         monat.setSelectedIndex(9); //Selektiere welcher Index erscheint im JComboBox
 
@@ -127,12 +127,12 @@ public class PersonCtrl extends JFrame implements ActionListener{
         okButton.addActionListener(this);
         //okButton.addActionListener(e -> System.out.println("Button wurde geklickt!"));//test ob es funkt.      
 
-        //==================================================
+        //==================================================6
         // add zu Fenster(Container c): Zeilen-Panel -> centerPanel -> Container c 
         //==================================================
         zeile1.add(anrede);
         centerPanel.add(zeile1);
-        c.add(centerPanel);
+        //c.add(centerPanel); // DAS NUR 1 MAL
 
         zeile2.add(herr);
         zeile2.add(Box.createHorizontalStrut(100));//Abstand zu anderen JRadioButton
@@ -140,7 +140,7 @@ public class PersonCtrl extends JFrame implements ActionListener{
         zeile2.add(Box.createHorizontalStrut(100));
         zeile2.add(keiner);
         centerPanel.add(zeile2);
-        c.add(centerPanel);
+        //c.add(centerPanel);
 
         zeile3.add(titel);
         zeile3.add(Box.createHorizontalStrut(100));//Abstand zum anderen Feld
@@ -148,7 +148,7 @@ public class PersonCtrl extends JFrame implements ActionListener{
         zeile3.add(Box.createHorizontalStrut(100));//Abstand zum anderen Feld
         zeile3.add(nachname);
         centerPanel.add(zeile3);
-        c.add(centerPanel);
+        //c.add(centerPanel);
 
         zeile4.add(comboBoxTitle);
         zeile4.add(Box.createHorizontalStrut(20));//Abstand zum anderen Feld
@@ -156,11 +156,11 @@ public class PersonCtrl extends JFrame implements ActionListener{
         zeile4.add(Box.createHorizontalStrut(20));//Abstand zum anderen Feld
         zeile4.add(textNachname);
         centerPanel.add(zeile4);
-        c.add(centerPanel);
+        //c.add(centerPanel);
 
         zeile5.add(geborenAm);
         centerPanel.add(zeile5);
-        c.add(centerPanel);       
+        //c.add(centerPanel);       
 
         zeile6.add(tag);
         zeile6.add(Box.createHorizontalStrut(80));//Abstand zum anderen Feld
@@ -168,14 +168,15 @@ public class PersonCtrl extends JFrame implements ActionListener{
         zeile6.add(Box.createHorizontalStrut(80));//Abstand zum anderen Feld
         zeile6.add(jahr);
         centerPanel.add(zeile6);
-        c.add(centerPanel);
+        //c.add(centerPanel);
         
         zeile7.add(okButton);
         centerPanel.add(zeile7);
         c.add(centerPanel);
 
         setLocation(new Point(90, 80));
-        setSize(new Dimension(500, 700));
+        //setSize(new Dimension(600, 700));
+        this.pack();
         setVisible(true);
     }
 

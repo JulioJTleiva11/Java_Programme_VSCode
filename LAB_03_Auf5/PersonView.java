@@ -22,8 +22,8 @@ public class PersonView extends JFrame {
         pan = new PersonPanel(personToShow);
         add(pan);
 
-        setLocation(new Point(490,80));//setLocationRelativeTo(null);
-        setSize(new Dimension(700, 500)); //this.pack(); //
+        setLocation(new Point(690,80));//setLocationRelativeTo(null);
+        setSize(new Dimension(700, 700)); //this.pack(); //
         setVisible(true);
     }
 
